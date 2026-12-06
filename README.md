@@ -193,7 +193,7 @@ const categories = await client.ingredients.getCategories();
 
 ### Generate
 
-Create new recipes with AI and USDA-verified nutrition.
+Create new recipes with AI and USDA-backed nutrition.
 
 ```typescript
 // Generate recipe — only title and key_ingredients are required;
