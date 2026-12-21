@@ -12,6 +12,12 @@ Official SDK for [Recipe API](https://recipe-api.com) – the B2B recipe API wit
 - **🥗 Nutrition filtering** - Filter by calories, macros, dietary flags
 - **🔐 API key management** - Set/update API key at any time
 
+## Development
+
+Use Node 24.24.0 and npm 11.21.3 for the build and tests. Run `npm ci`
+and `npm run verify` from a checkout. Applications using the SDK can run
+on Node 18 or later.
+
 ## Installation
 
 `@recipe-api/sdk` is not published to npm yet. Direct GitHub installs work:
@@ -27,7 +33,7 @@ your app:
 ```bash
 git clone https://github.com/recipe-api/javascript-sdk.git
 cd javascript-sdk
-npm install
+npm ci
 npm run build
 
 cd ../your-app
@@ -38,18 +44,18 @@ From this monorepo checkout, use the same build-then-local-install flow:
 
 ```bash
 cd packages/sdk-node
-npm install
+npm ci
 npm run build
 
 cd /path/to/your-app
-npm install /Users/paulcrossland/Code/recipe-api/packages/sdk-node
+npm install ../recipe-api/packages/sdk-node
 ```
 
 For CI or a reproducible artifact, pack after building and install the tarball:
 
 ```bash
 cd packages/sdk-node
-npm install
+npm ci
 npm run build
 npm pack
 

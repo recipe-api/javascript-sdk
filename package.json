@@ -22,7 +22,10 @@
     "build": "tsc",
     "prepare": "npm run build",
     "test": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bash scripts/deploy-gate.sh --tag \"v$npm_package_version\" -- npm run verify",
+    "lint": "oxlint --deny-warnings src scripts vitest.config.ts",
+    "verify": "node scripts/check-source.mjs && npm run lint && npm run typecheck && npm test -- --run && npm run build"
   },
   "keywords": [
     "recipe",
@@ -36,11 +39,19 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "oxlint": "1.98.0",
     "typescript": "^5.7.0",
     "vitest": "^4.0.18"
   },
-  "dependencies": {},
   "engines": {
     "node": ">=18"
+  },
+  "packageManager": "npm@11.21.3",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "warn"
+    }
   }
 }
