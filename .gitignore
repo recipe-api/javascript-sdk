@@ -5,3 +5,10 @@ node_modules/
 *.log
 .env
 .env.local
+
+# engineering-standard v1: gitignore/env.gitignore
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
