@@ -8,7 +8,7 @@ Official SDK for [Recipe API](https://recipe-api.com) – the B2B recipe API wit
 - **⚡ Full TypeScript support** - Complete type definitions from OpenAPI spec
 - **🔄 Automatic retry logic** - Exponential backoff for GET requests on rate limits (429) and 502 errors; POSTs are never retried
 - **⏱️ Request timeout** - Configurable timeout with sensible defaults
-- **🍴 Complete API coverage** - Browse, search, filter, and generate recipes
+- **🍴 Recipes, ingredients and generation** - Browse, search, filter, and generate recipes (image generation is not covered)
 - **🥗 Nutrition filtering** - Filter by calories, macros, dietary flags
 - **🔐 API key management** - Set/update API key at any time
 
@@ -40,21 +40,10 @@ cd ../your-app
 npm install ../javascript-sdk
 ```
 
-From this monorepo checkout, use the same build-then-local-install flow:
-
-```bash
-cd packages/sdk-node
-npm ci
-npm run build
-
-cd /path/to/your-app
-npm install ../recipe-api/packages/sdk-node
-```
-
 For CI or a reproducible artifact, pack after building and install the tarball:
 
 ```bash
-cd packages/sdk-node
+cd javascript-sdk
 npm ci
 npm run build
 npm pack
@@ -453,7 +442,7 @@ const client = new RecipeApiClient({ apiKey: process.env.RECIPE_API_KEY });
 
 ## Contributing
 
-Contributions welcome! Please check the main [Recipe API GitHub](https://github.com/recipe-api/javascript-sdk) for contribution guidelines.
+Contributions welcome! Open an issue or a pull request at [recipe-api/javascript-sdk](https://github.com/recipe-api/javascript-sdk), and run `npm run verify` first.
 
 ## Support
 
@@ -497,7 +486,7 @@ try {
 transient polling errors without resubmitting the generation. Passing an
 `AbortSignal` stops the local wait only; it does not cancel the server's job.
 A failed job reports its error and confirmed refund state. Interrupted jobs are
-reconciled automatically after their ten-minute lease expires.
+reconciled automatically once their server-side lease expires.
 
 `submit()` is never automatically retried. If its response is lost before you
 receive a job ID, do not blindly submit again: the original reservation may still
